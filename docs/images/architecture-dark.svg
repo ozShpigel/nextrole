@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-labelledby="t d">
 <title id="t">NextRole architecture</title>
-<desc id="d">Three flows through one API on one VPS. 1, ingest, daily for everyone: a publisher puts one message per job board on RabbitMQ, and a consumer fetches each board, embeds its postings and stores them in the shared pool in MongoDB Atlas, asking the API for Claude's read of each new posting. 2, match, per user on demand: the browser reaches the API through Caddy and the React app; the API retrieves with vector search, scores with Claude, checks the score in code and stores it. 3, apply and track: the applier submits Greenhouse forms for the API, and employers' replies to each application's own careermail.me address come back through a Cloudflare Email Worker. The API is the only service that calls Claude.</desc>
+<desc id="d">Five parts on one VPS, in three flows. 1, ingest, daily for everyone: the ingest fetches each company job board, through the scraper for LinkedIn, embeds its postings and stores them in the shared pool in MongoDB Atlas, asking the API for Claude's read of each new posting; it records its progress per board in a ledger, so a crash resumes where it stopped. 2, match, per user on demand: the browser reaches the API through Caddy and the React web app; the API retrieves with vector search, scores with Claude, checks the score in code and stores it. 3, apply and track: the applier submits Greenhouse forms for the API, and employers' replies to each application's own careermail.me address come back through a Cloudflare Email Worker. The API is the only service that calls Claude.</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.4"/></marker>
   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feFlood flood-color="#9DB8F5" flood-opacity="0.35"/><feComposite operator="in" in2="SourceAlpha"/><feComposite operator="over" in="SourceGraphic"/></filter>
@@ -36,15 +36,12 @@
 <text x="85" y="479.5" class="t">Email Worker</text>
 <text x="85" y="495.5" class="s">Cloudflare</text>
 <text x="200" y="102" class="cap" text-anchor="start">1 · INGEST · DAILY, FOR EVERYONE</text>
-<rect x="200" y="112" width="92" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
-<text x="246" y="133.5" class="t">publisher</text>
-<text x="246" y="149.5" class="s">1 msg / board</text>
-<rect x="310" y="112" width="92" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
-<text x="356" y="133.5" class="t">RabbitMQ</text>
-<text x="356" y="149.5" class="s">durable queue</text>
-<rect x="420" y="112" width="110" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
-<text x="475" y="133.5" class="t">consumer</text>
-<text x="475" y="149.5" class="s">fetch · embed</text>
+<rect x="200" y="112" width="170" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
+<text x="285" y="133.5" class="t">ingest</text>
+<text x="285" y="149.5" class="s">fetch · embed · resume</text>
+<rect x="400" y="112" width="130" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
+<text x="465" y="133.5" class="t">scraper</text>
+<text x="465" y="149.5" class="s">LinkedIn · Python</text>
 <text x="200" y="242" class="cap" text-anchor="start">2 · MATCH · PER USER, ON DEMAND</text>
 <rect x="200" y="252" width="110" height="50" rx="12" fill="#0b0d12" stroke="color-mix(in oklab, #9DB8F5 45%, transparent)" stroke-width="1.1"/>
 <text x="255" y="273.5" class="t">Caddy</text>
@@ -86,11 +83,10 @@
 <text x="890" y="337" class="s">Haiku 5.5 · reads, scores</text>
 <text x="890" y="352" class="s">Sonnet 5 · résumés</text>
 <path id="p-boards" d="M150,138 C 172,138 176,137 198,137" class="e" marker-end="url(#arrow)"/>
-<path id="p-pub" d="M292,137 H308" class="e" marker-end="url(#arrow)"/>
-<path id="p-q" d="M402,137 H418" class="e" marker-end="url(#arrow)"/>
-<path id="p-facts" d="M530,137 H568" class="e" marker-end="url(#arrow)"/>
-<text x="549" y="130" class="el">facts</text>
-<path id="p-ingest-store" d="M475,112 V 84 H 890 V 94" class="e" marker-end="url(#arrow)"/>
+<path id="p-scrape" d="M370,137 H398" class="e" marker-end="url(#arrow)"/>
+<path id="p-facts" d="M300,162 V 192 H 568" class="e" marker-end="url(#arrow)"/>
+<text x="520" y="185" class="el">facts</text>
+<path id="p-ingest-store" d="M285,112 V 84 H 890 V 94" class="e" marker-end="url(#arrow)"/>
 <text x="680" y="78" class="el">store postings</text>
 <path id="p-user" d="M150,278 C 172,278 176,277 198,277" class="e" marker-end="url(#arrow)"/>
 <path id="p-caddy" d="M310,277 H338" class="e" marker-end="url(#arrow)"/>
@@ -110,9 +106,9 @@
 <path id="p-claude" d="M750,332 H798" class="e" marker-end="url(#arrow)"/>
 <text x="774" y="325" class="el">ask</text>
 <circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.000;0.044;1" calcMode="linear"><mpath href="#p-boards"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.000;0.005;0.039;0.044;1"/></circle>
-<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.044;0.067;1" calcMode="linear"><mpath href="#p-pub"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.044;0.049;0.062;0.067;1"/></circle>
-<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.067;0.089;1" calcMode="linear"><mpath href="#p-q"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.067;0.072;0.084;0.089;1"/></circle>
-<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.089;0.222;1" calcMode="linear"><mpath href="#p-ingest-store"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.089;0.094;0.217;0.222;1"/></circle>
+<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.044;0.078;1" calcMode="linear"><mpath href="#p-scrape"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.044;0.049;0.073;0.078;1"/></circle>
+<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.078;0.144;1" calcMode="linear"><mpath href="#p-facts"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.078;0.083;0.139;0.144;1"/></circle>
+<circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.089;0.244;1" calcMode="linear"><mpath href="#p-ingest-store"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.089;0.094;0.239;0.244;1"/></circle>
 <circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.267;0.311;1" calcMode="linear"><mpath href="#p-user"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.267;0.272;0.306;0.311;1"/></circle>
 <circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.311;0.344;1" calcMode="linear"><mpath href="#p-caddy"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.311;0.316;0.339;0.344;1"/></circle>
 <circle r="3.6" class="pkt" fill="#9DB8F5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.344;0.400;1" calcMode="linear"><mpath href="#p-web"/></animateMotion><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.344;0.349;0.395;0.400;1"/></circle>

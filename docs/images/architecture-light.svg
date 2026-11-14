@@ -72,9 +72,9 @@
 <text x="660" y="470" class="cap" text-anchor="middle" style="fill:#7B93D4">THE ONLY CLAUDE CALLER</text>
 <rect x="800" y="96" width="180" height="84" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="890" y="119.5" class="t">MongoDB Atlas</text>
-<text x="890" y="135.5" class="s">shared job pool</text>
-<text x="890" y="150.5" class="s">per-user scores</text>
-<text x="890" y="165.5" class="s">vector index</text>
+<text x="890" y="135.5" class="s">+ Vector Search</text>
+<text x="890" y="150.5" class="s">job pool with vectors</text>
+<text x="890" y="165.5" class="s">per-user scores</text>
 <rect x="800" y="214" width="180" height="56" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="890" y="238.5" class="t">Voyage</text>
 <text x="890" y="254.5" class="s">embeddings</text>

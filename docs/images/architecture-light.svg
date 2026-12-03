@@ -25,7 +25,7 @@
 <text x="200" y="70" class="cap" text-anchor="start">ONE HETZNER VPS · DOCKER COMPOSE</text>
 <rect x="20" y="110" width="130" height="56" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="85" y="134.5" class="t">Job boards</text>
-<text x="85" y="150.5" class="s">115 companies</text>
+<text x="85" y="150.5" class="s">264 companies</text>
 <rect x="20" y="250" width="130" height="56" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="85" y="274.5" class="t">Users</text>
 <text x="85" y="290.5" class="s">browser</text>
@@ -78,10 +78,11 @@
 <rect x="800" y="214" width="180" height="56" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="890" y="238.5" class="t">Voyage</text>
 <text x="890" y="254.5" class="s">embeddings</text>
-<rect x="800" y="300" width="180" height="64" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
-<text x="890" y="321" class="t">Anthropic</text>
-<text x="890" y="337" class="s">Haiku 5.5 · reads, scores</text>
-<text x="890" y="352" class="s">Sonnet 5 · résumés</text>
+<rect x="800" y="300" width="180" height="84" rx="12" fill="#f5f7fc" stroke="rgba(29,43,37,0.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="890" y="323.5" class="t">Anthropic</text>
+<text x="890" y="339.5" class="s">Haiku 4.5 · scores</text>
+<text x="890" y="354.5" class="s">Haiku 5.5 · reads</text>
+<text x="890" y="369.5" class="s">Sonnet 5 · résumés</text>
 <path id="p-boards" d="M150,138 C 172,138 176,137 198,137" class="e" marker-end="url(#arrow)"/>
 <path id="p-scrape" d="M370,137 H398" class="e" marker-end="url(#arrow)"/>
 <path id="p-facts" d="M300,162 V 192 H 568" class="e" marker-end="url(#arrow)"/>

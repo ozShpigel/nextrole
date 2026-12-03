@@ -43,7 +43,7 @@ NextRole is five parts on one server: the **web** app, the **API**, a daily **in
   </picture>
 </p>
 
-**1. Ingest: once a day, for everyone.** Every morning the **ingest** works through 115 company job boards, one at a time. It fetches the whole board, skips postings whose text hasn't changed, embeds the new ones with Voyage and stores them in the shared pool in MongoDB Atlas. LinkedIn is read through the **scraper**, the one Python piece. The ingest also asks the API to have Claude read each new posting once (location, seniority, required technologies), so no user pays for that read again. It records each board's progress in a table in MongoDB, so after a crash or a deploy it picks up where it stopped.
+**1. Ingest: once a day, for everyone.** Every morning the **ingest** works through 264 company job boards (Comeet, Greenhouse, Workday, Ashby, Lever and SmartRecruiters), one at a time. It fetches the whole board, skips postings whose text hasn't changed, embeds the new ones with Voyage and stores them in the shared pool in MongoDB Atlas. LinkedIn is read through the **scraper**, the one Python piece. The ingest also asks the API to have Claude read each new posting once (location, seniority, required technologies), so no user pays for that read again. It records each board's progress in a table in MongoDB, so after a crash or a deploy it picks up where it stopped.
 
 **2. Match: per user, when they open Matches.** The CV was read into a structured profile at upload. The API runs a vector search over the pool inside Atlas, narrowed to the user's countries and kinds of work. Only postings this user has never had scored go to Claude. The score is stored per user; the shared pool holds nothing that belongs to one person.
 
@@ -51,7 +51,7 @@ NextRole is five parts on one server: the **web** app, the **API**, a daily **in
 
 **How the parts talk:** everything goes through the API over HTTP, and the API is the only service with a Claude key. The ingest calls it for Claude's reads, so there is one key, one prompt config and one set of rate limits. The applier and the scraper are called by the API and the ingest, never by the browser.
 
-**Stack:** .NET 10 · React 19 · MongoDB Atlas with vector search · Claude Haiku 5.5 and Sonnet 5 · Voyage embeddings · Playwright · Docker Compose on Hetzner · Caddy
+**Stack:** .NET 10 · React 19 · MongoDB Atlas with vector search · Claude Haiku 4.5, Haiku 5.5 and Sonnet 5 · Voyage embeddings · Playwright · Docker Compose on Hetzner · Caddy
 
 ## How a score is made: the model judges, code checks
 
@@ -60,15 +60,15 @@ AI is confident even when it's wrong, and a wrong match looks exactly like a rig
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
-    <img src="docs/images/pipeline-light.svg" width="900" alt="The path a posting takes, in five stages. Shared, once per posting: 01 Fetch (code): one call per board, unchanged postings skipped by SHA-256, never deletes, a failed fetch throws. 02 Filter (code): age, location and function before any paid call; 0 of 116 checked wanted roles hidden. 03 Extract (model): Claude Haiku, batched, closed vocabularies, once per posting for everyone. Per user, on demand: 04 Retrieve (code): vector search on your CV plus filters on the facts; only unscored postings reach a paid call. 05 Score and verify (model and code): Claude judges against a fixed rubric, then Correct() overrides it with 7 checks; 22/24 on the golden set.">
+    <img src="docs/images/pipeline-light.svg" width="900" alt="The path a posting takes, in five stages. Shared, once per posting: 01 Fetch (code): one call per board, unchanged postings skipped by SHA-256, never deletes, a failed fetch throws. 02 Filter (code): age, location and function before any paid call; 0 of 116 checked wanted roles hidden. 03 Extract (model): Claude Haiku, batched, closed vocabularies, once per posting for everyone. Per user, on demand: 04 Retrieve (code): vector search on your CV plus filters on the facts; only unscored postings reach a paid call. 05 Score and verify (model and code): Claude judges against a fixed rubric, then Correct() overrides it with 7 checks; checked against a hand-labelled golden set.">
   </picture>
 </p>
 
 1. **Retrieve (code).** Vector search shortlists postings that could plausibly fit. Similarity is never shown as a score.
-2. **Judge (Claude Haiku 5.5).** Up to five postings per call, each scored on its own against a fixed rubric: technical fit (35), engineering execution (30), and sustainability and pace (35). Each part comes with a one-sentence reason.
+2. **Judge (Claude Haiku 4.5).** Up to five postings per call, each scored on its own against a fixed rubric: technical fit (35) and engineering execution (30), out of 100. Pace is described but not scored, since whether a pace suits someone is personal. Each part comes with a one-sentence reason. Scoring stays on Haiku 4.5 because, replayed on the same stored prompts, Haiku 5.5 scored lower and less consistently.
 3. **Check (code, `Correct()`).** The server works out which of the posting's required technologies the CV lacks, and caps the core-stack score when many are missing. It flags any skill the reasons credit to the candidate that the CV doesn't support. It drops a part the posting gives no evidence for, and it sets the verdict from the score's band, never from the model's own verdict.
 
-The same rule covers résumés: one that states a figure the CV never stated is blocked before it reaches an employer. An eval harness runs 24 hand-labelled postings through the real API and scores **22/24**, stable over 3 runs. A test suite proves one user can never read another's data, enforced by the type system rather than by care.
+The same rule covers résumés: one that states a figure the CV never stated is blocked before it reaches an employer. An eval harness runs hand-labelled roles through the real API and checks each part of the score, with the same answers on every run. A test suite proves one user can never read another's data, enforced by the type system rather than by care.
 
 ## Decisions and trade-offs
 
@@ -77,7 +77,7 @@ The same rule covers résumés: one that states a figure the CV never stated is 
 | **Score on demand**, not at ingest | a score is about one person, so only what someone looks at costs anything | a new user's first matches take a moment to score |
 | **One API is the only Claude caller** | one key, one prompt config, one set of rate limits; the ingest asks the API instead of holding a key | the ingest depends on the API being up for its Claude reads |
 | **A separate service only with a reason** | a different runtime (the scraper is Python), a different rhythm (the daily ingest), or a failure that must not spread (the applier's browser); everything else is a module in the API | the API is a large service, kept in order by its own layers and tests |
-| **The ingest's queue is a table, not a broker** | one row per board per day, claimed atomically with a lease that runs out if the ingest dies, so a crash or deploy resumes where it stopped; that is all a queue would add at 115 boards a day | it suits one worker and hundreds of jobs a day, not thousands a second; RabbitMQ did this job until 2026-11-12 |
+| **The ingest's queue is a table, not a broker** | one row per board per day, claimed atomically with a lease that runs out if the ingest dies, so a crash or deploy resumes where it stopped; that is all a queue would add at 264 boards a day | it suits one worker and hundreds of jobs a day, not thousands a second; RabbitMQ did this job until 2026-11-12 |
 | **Vector search inside MongoDB Atlas**, not a separate vector database | one database to run; it shortlists, it never scores | tied to Atlas |
 
 ## Running in production

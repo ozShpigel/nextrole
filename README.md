@@ -1,84 +1,146 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.png">
-  <img alt="NextRole" src="docs/images/wordmark-light.png" width="220" align="left">
-</picture>
-<br clear="left">
+<div align="center">
+  <a href="https://nextrole.cloud">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+      <img alt="NextRole" src="docs/images/logo-light.png" width="300">
+    </picture>
+  </a>
+</div>
 
-**An AI job search, from CV to offer.**
+<div align="center">
+  <h3>Your job search, run by AI and checked by code.</h3>
+</div>
 
-Upload a CV, get open roles from company job boards ranked for you, and track every application in one place.
+<p align="center">
+  Built and run solo by <b>Oz Shpigel</b>, Backend &amp; DevOps developer · <a href="https://www.linkedin.com/in/ozshpigel">LinkedIn</a>
+</p>
 
-Claude judges each match; code checks every judgement before you see it.
+<p align="center">
+  <a href="https://nextrole.cloud"><img src="https://img.shields.io/badge/Live-nextrole.cloud-000000?style=for-the-badge&labelColor=000000&color=1f2328" alt="Live: nextrole.cloud"></a>
+  <a href="https://nextrole.cloud/about"><img src="https://img.shields.io/badge/How_it%27s_built-1f2328?style=for-the-badge" alt="How it's built"></a>
+  <a href="https://www.linkedin.com/in/ozshpigel"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+</p>
 
-**Live at [nextrole.cloud](https://nextrole.cloud)**
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET_10-1f2328?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 10">
+  <img src="https://img.shields.io/badge/React_19-1f2328?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/MongoDB_Atlas-1f2328?style=flat-square&logo=mongodb&logoColor=47A248" alt="MongoDB Atlas">
+  <img src="https://img.shields.io/badge/Claude-1f2328?style=flat-square&logo=claude&logoColor=D97757" alt="Claude">
+  <img src="https://img.shields.io/badge/MCP-1f2328?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP">
+  <img src="https://img.shields.io/badge/Docker-1f2328?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker">
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#use-nextrole-from-claude">Claude connector</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#how-a-score-is-made">How a score is made</a> ·
+  <a href="#decisions-and-trade-offs">Decisions</a>
+</p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-scene-dark.svg">
-    <img src="docs/images/pipeline-scene-light.svg" width="760" alt="How NextRole works: ATS boards feed a shared pool every day; AI matching scores that pool against each candidate's résumé; replies arrive in each application's own inbox, and matches go on to interview prep.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.svg">
+    <img src="docs/images/demo-light.svg" width="860" alt="NextRole demo: a candidate's Matches, ranked with scores; a tailored résumé is written and every claim checked against her CV; Apply moves through Preparing, Waiting, Applying and Applied; the employer replies to the application's own inbox and the status moves to Interview.">
   </picture>
 </p>
 
-## The problem
+## What it does
 
-Job postings are spread across hundreds of company sites, and keyword alerts match words, not people, so you still read every posting to judge the fit. After you apply, progress hides in email threads and a spreadsheet you stop updating. NextRole finds the roles that fit you and tracks them until the offer.
+- **Get matches.** Jobs from 600+ company boards, ranked for your CV, each with its reasons.
+- **Get a résumé per job.** Tailored, and blocked if it claims anything your CV can't back.
+- **Apply in one click.** Sent in the background; Cancel until it starts.
+- **Track replies.** Each application has its own inbox, and replies move its status.
+- **Use it from Claude.** Paste a job link in Claude, get your résumé back.
+- **Prepare.** Interview questions and mock interviews for each role.
 
-## What a user does
+## Use NextRole from Claude
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/journey-dark.svg">
-    <img src="docs/images/journey-light.svg" width="900" alt="What a user does. Find: 1 upload a CV, read into a profile by Claude, then sign in with Google; 2 Matches, ranked for you with the reasons. Apply and track, one board kept current by your inbox: 3 a tailored, fact-checked résumé pack; 4 apply, sent for you where NextRole can, or on the company's own site; 5 the employer's replies arrive in the application's own inbox; 6 track, as those replies move its status; 7 interview prep.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/claude-dark.svg">
+    <img src="docs/images/claude-light.svg" width="680" alt="NextRole in a Claude chat: the user asks Claude to tailor their resume for a job link; Claude uses NextRole's tailor_resume tool and answers with the match score, a PDF link to the checked résumé, and the job on the NextRole Dashboard.">
   </picture>
 </p>
+
+1. In Claude, add the connector `https://nextrole.cloud/mcp` and sign in once.
+2. Ask: *"Tailor my resume for this job"*, with a link or the job's text.
+3. Get the match score, the résumé and a PDF link. The job also lands on your Dashboard.
+
+**How it's built:**
+
+- **MCP server:** inside the API, on the official C# SDK.
+- **Own OAuth 2.1:** PKCE, 1-hour tokens, rotating refresh tokens, a 90-day cap.
+- **Same rules as the app:** same résumé checks, same daily allowance.
 
 ## Architecture
 
-NextRole is five parts on one server: the **web** app, the **API**, a daily **ingest**, and two helpers, the **applier** and the **scraper**. They work in three flows: the ingest fills a shared job pool, **matching** scores that pool for each user when they look, and **apply and track** sends applications and reads the replies.
+Five services on one Hetzner server. Only the API calls Claude.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
-    <img src="docs/images/architecture-light.svg" width="900" alt="NextRole architecture: five parts on one Hetzner VPS, in three flows. 1, ingest, daily for everyone: the ingest fetches each company job board, through the scraper for LinkedIn, embeds its postings and stores them in the shared pool in MongoDB Atlas, asking the API for Claude's read of each new posting; it records its progress per board, so a crash resumes where it stopped. 2, match, per user on demand: the browser reaches the API through Caddy and the React web app; the API retrieves with vector search, scores with Claude, checks the score in code and stores it. 3, apply and track: the applier submits Greenhouse forms for the API, and employers' replies to each application's own careermail.me address come back through a Cloudflare Email Worker. The API is the only service that calls Claude.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-architecture-dark.svg">
+    <img src="docs/images/flow-architecture-light.svg" width="900" alt="NextRole architecture as a workflow. Every morning the ingest reads 600+ company job boards, LinkedIn through the scraper, and stores the postings in MongoDB Atlas, sending each new one to the API for Claude to read. You reach the API through the web app; a Claude chat reaches it through /mcp with NextRole's own OAuth. The API is the only Claude caller, and uses Voyage for embeddings; it stores scores in Atlas and has the applier fill an employer's application form. Employers' replies to each application's own address come back through an Email Worker on Cloudflare. The ingest, scraper, web app, API and applier run on one Hetzner server.">
   </picture>
 </p>
 
-**1. Ingest: once a day, for everyone.** Every morning the **ingest** works through 264 company job boards (Comeet, Greenhouse, Workday, Ashby, Lever and SmartRecruiters), one at a time. It fetches the whole board, skips postings whose text hasn't changed, embeds the new ones with Voyage and stores them in the shared pool in MongoDB Atlas. LinkedIn is read through the **scraper**, the one Python piece. The ingest also asks the API to have Claude read each new posting once (location, seniority, required technologies), so no user pays for that read again. It records each board's progress in a table in MongoDB, so after a crash or a deploy it picks up where it stopped.
+- **Every morning:** read 600+ job boards and LinkedIn into one shared pool. Claude reads each new posting once.
+- **When you open Matches:** vector search, then Claude scores only the jobs you've never had scored.
+- **When you apply:** a checked résumé, sent by the server (Greenhouse) or filled by the Chrome extension (Comeet, Lever). Replies come to the job's own address.
 
-**2. Match: per user, when they open Matches.** The CV was read into a structured profile at upload. The API runs a vector search over the pool inside Atlas, narrowed to the user's countries and kinds of work. Only postings this user has never had scored go to Claude. The score is stored per user; the shared pool holds nothing that belongs to one person.
+<details>
+<summary><b>More on each part</b></summary>
+<br>
 
-**3. Apply and track.** For a chosen job, the API writes a tailored résumé and checks it against the CV. The **applier** (Playwright) fills and submits Greenhouse forms on the server. Comeet and Lever forms are filled by a Chrome extension in the user's own browser, and the user clicks Submit. Each application gets its own `careermail.me` address. Employers' replies reach the API through a Cloudflare Email Worker and move the application's status.
+**The ingest** works through the boards one at a time. It fetches the whole board, skips postings whose text hasn't changed, embeds the new ones and stores them. It records each board's progress in a table in MongoDB, so after a crash or a deploy it picks up where it stopped. LinkedIn is read through the **scraper**, the one Python piece.
 
-**How the parts talk:** everything goes through the API over HTTP, and the API is the only service with a Claude key. The ingest calls it for Claude's reads, so there is one key, one prompt config and one set of rate limits. The applier and the scraper are called by the API and the ingest, never by the browser.
+**Matching** starts from the structured profile Claude read from the CV at upload. The vector search is narrowed to the user's countries and kinds of work before anything is scored.
 
-**Stack:** .NET 10 · React 19 · MongoDB Atlas with vector search · Claude Haiku 4.5, Haiku 5.5 and Sonnet 5 · Voyage embeddings · Playwright · Docker Compose on Hetzner · Caddy
+**The applier** (Playwright) fills and submits Greenhouse forms. Comeet's and Lever's forms carry captchas a server browser can't pass, so the extension fills them and the user clicks Submit. Employers' replies reach the API through a Cloudflare Email Worker.
 
-## How a score is made: the model judges, code checks
+**How the parts talk:** over HTTP, through the API. The applier and the scraper are called by the API and the ingest, never by the browser. Claude reaches NextRole the same way, through the API's `/mcp`, with a token from NextRole's own sign-in.
 
-AI is confident even when it's wrong, and a wrong match looks exactly like a right one. So Claude judges, and code checks the judgement against the CV and the posting before anyone sees it.
+**Stack:** .NET 10 · React 19 · MongoDB Atlas with vector search · Claude Haiku 4.5, Haiku 5.5 and Sonnet 5 · Voyage embeddings · MCP and OAuth 2.1 · Playwright · Docker Compose on Hetzner · Caddy
+
+</details>
+
+## How a score is made
+
+Claude judges. Code checks it before you see it.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
-    <img src="docs/images/pipeline-light.svg" width="900" alt="The path a posting takes, in five stages. Shared, once per posting: 01 Fetch (code): one call per board, unchanged postings skipped by SHA-256, never deletes, a failed fetch throws. 02 Filter (code): age, location and function before any paid call; 0 of 116 checked wanted roles hidden. 03 Extract (model): Claude Haiku, batched, closed vocabularies, once per posting for everyone. Per user, on demand: 04 Retrieve (code): vector search on your CV plus filters on the facts; only unscored postings reach a paid call. 05 Score and verify (model and code): Claude judges against a fixed rubric, then Correct() overrides it with 7 checks; checked against a hand-labelled golden set.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-score-dark.svg">
+    <img src="docs/images/flow-score-light.svg" width="900" alt="How a score is made, as a workflow. Once per posting, for everyone: fetch the board, filter by age, location and function in code, and have Claude Haiku extract the posting's facts. Per user, when they open Matches: retrieve with vector search in MongoDB Atlas, have Claude Haiku 4.5 judge against a fixed rubric, then check it in code. The check sets the verdict from the score band, caps the score when core technologies are missing, and flags any skill the reasons claim that the CV doesn't back.">
   </picture>
 </p>
 
-1. **Retrieve (code).** Vector search shortlists postings that could plausibly fit. Similarity is never shown as a score.
-2. **Judge (Claude Haiku 4.5).** Up to five postings per call, each scored on its own against a fixed rubric: technical fit (35) and engineering execution (30), out of 100. Pace is described but not scored, since whether a pace suits someone is personal. Each part comes with a one-sentence reason. Scoring stays on Haiku 4.5 because, replayed on the same stored prompts, Haiku 5.5 scored lower and less consistently.
-3. **Check (code, `Correct()`).** The server works out which of the posting's required technologies the CV lacks, and caps the core-stack score when many are missing. It flags any skill the reasons credit to the candidate that the CV doesn't support. It drops a part the posting gives no evidence for, and it sets the verdict from the score's band, never from the model's own verdict.
+- **Judge:** Claude Haiku 4.5 scores your technical fit, 0–100, with a reason for each part.
+- **Check:** code (`Correct()`) caps the score when core skills are missing, flags any skill your CV doesn't back, and sets the verdict from the number.
+- **Résumés:** blocked if they state a figure your CV never stated.
+- **Tested:** hand-labelled evals, and a test suite proving one user can't read another's data.
 
-The same rule covers résumés: one that states a figure the CV never stated is blocked before it reaches an employer. An eval harness runs hand-labelled roles through the real API and checks each part of the score, with the same answers on every run. A test suite proves one user can never read another's data, enforced by the type system rather than by care.
+<details>
+<summary><b>Why these choices</b></summary>
+<br>
+
+AI is confident even when it's wrong, and a wrong match looks exactly like a right one, so the model's answer is never shown as it came back.
+
+Scoring stays on Haiku 4.5 because, replayed on the same stored prompts, Haiku 5.5 scored lower and less consistently. Each posting is scored on its own call: five in one call took about 45 seconds, one takes about 10, and scored alone they came out no less consistent.
+
+How the team works and its pace are described but not scored, since whether they suit someone is personal.
+
+</details>
 
 ## Decisions and trade-offs
 
-| Decision | Why | Trade-off accepted |
+| Decision | Why | Trade-off |
 |---|---|---|
-| **Score on demand**, not at ingest | a score is about one person, so only what someone looks at costs anything | a new user's first matches take a moment to score |
-| **One API is the only Claude caller** | one key, one prompt config, one set of rate limits; the ingest asks the API instead of holding a key | the ingest depends on the API being up for its Claude reads |
-| **A separate service only with a reason** | a different runtime (the scraper is Python), a different rhythm (the daily ingest), or a failure that must not spread (the applier's browser); everything else is a module in the API | the API is a large service, kept in order by its own layers and tests |
-| **The ingest's queue is a table, not a broker** | one row per board per day, claimed atomically with a lease that runs out if the ingest dies, so a crash or deploy resumes where it stopped; that is all a queue would add at 264 boards a day | it suits one worker and hundreds of jobs a day, not thousands a second; RabbitMQ did this job until 2026-11-12 |
-| **Vector search inside MongoDB Atlas**, not a separate vector database | one database to run; it shortlists, it never scores | tied to Atlas |
+| **Score on demand**, not at ingest | you pay only for what someone looks at | first matches take a moment |
+| **Only the API calls Claude** | one key, one config, one set of limits | the ingest needs the API up |
+| **A new service only with a reason** | a different language, schedule, or a risk that must stay contained | the API is big |
+| **A table as the queue, not a broker** | resumes after a crash; enough for 600+ boards a day | one worker, not thousands per second |
+| **Vector search inside Atlas** | one database to run | tied to Atlas |
 
 ## Running in production
 
@@ -89,6 +151,18 @@ The same rule covers résumés: one that states a figure the CV never stated is 
 
 ## Status
 
-**Next:** more job-board sources, paid tiers, and email and passkey sign-in.
+**Next:** more job-board sources, and email and passkey sign-in.
 
 **Source:** the code is private. This repository describes how NextRole is built; the product runs at [nextrole.cloud](https://nextrole.cloud), and [How it's built](https://nextrole.cloud/about) goes deeper.
+
+<br>
+
+<div align="center">
+  <a href="https://nextrole.cloud">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+      <img alt="NextRole" src="docs/images/logo-light.png" width="140">
+    </picture>
+  </a>
+  <p>Built and run by Oz Shpigel · <a href="https://nextrole.cloud">nextrole.cloud</a> · <a href="https://www.linkedin.com/in/ozshpigel">LinkedIn</a></p>
+</div>

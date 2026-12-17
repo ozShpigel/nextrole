@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" role="img" aria-label="How a score is made, as a workflow. Once per posting, for everyone: fetch the board, filter by age, location and function in code, and have Claude Haiku extract the posting's facts. Per user, when they open Matches: retrieve with vector search in MongoDB Atlas, have Claude Haiku 4.5 judge against a fixed rubric, then check it in code. The check sets the verdict from the score band, caps the score when core technologies are missing, and flags any skill the reasons claim that the CV doesn't back.">
+<style>
+text{font-family:'Instrument Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;paint-order:stroke;stroke:#f7f8fb;stroke-width:5px;stroke-linejoin:round}
+.n{font-size:14px;font-weight:600;fill:#1d2b25}
+.sn{font-size:12.5px;font-weight:600;fill:#1d2b25}
+.m{font-size:11.5px;fill:#59645f}
+.r{font-size:10.5px;fill:rgba(29,43,37,0.48)}
+.l{font-size:11.5px;fill:#59645f}
+.k{font-size:11px;font-weight:600;letter-spacing:.1em;fill:rgba(29,43,37,0.48)}
+</style>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="rgba(29,43,37,0.13)"/></pattern></defs>
+<rect width="1180" height="430" rx="16" fill="#f7f8fb"/>
+<rect width="1180" height="430" rx="16" fill="url(#g)"/>
+<rect x="0.5" y="0.5" width="1179" height="429" rx="16" fill="none" stroke="rgba(29,43,37,0.12)"/>
+
+<path d="M420 231 C420 260 420 275 420 305" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M420 225 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M620 231 C620 260 620 275 620 305" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M620 225 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M780 231 C780 260 745 275 745 305" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M780 225 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M780 231 C780 260 835 275 835 305" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M780 225 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M141 190 C181 190 177 190 217 190" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="141" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M216 185.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M301 190 C341 190 337 190 377 190" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="301" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M376 185.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M461 190 C519 190 519 190 577 190" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="461" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M576 185.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M661 190 C701 190 697 190 737 190" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="661" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M736 185.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M821 190 C861 190 857 190 897 190" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="821" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M896 185.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M981 190 C1022 190 1022 90 1063 90" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="981" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1062 85.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M981 190 C1022 190 1022 210 1063 210" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="981" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1062 205.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M981 190 C1022 190 1022 330 1063 330" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="981" cy="190" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1062 325.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<text x="36" y="42" class="k">ONCE PER POSTING · FOR EVERYONE</text>
+<text x="560" y="42" class="k">PER USER · WHEN THEY OPEN MATCHES</text>
+<path d="M528 26 V404" stroke="rgba(29,43,37,0.12)" stroke-dasharray="4 5"/>
+<rect x="64" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(84.88 174.88) scale(1.26)" fill="none" stroke="#b9821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></g>
+<text x="100" y="247" text-anchor="middle" class="n">Fetch</text>
+<text x="100" y="264" text-anchor="middle" class="m">code</text>
+<rect x="224" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(244.88 174.88) scale(1.26)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></g>
+<text x="260" y="247" text-anchor="middle" class="n">Filter</text>
+<text x="260" y="264" text-anchor="middle" class="m">code</text>
+<rect x="384" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(404.88 174.88) scale(1.26)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></g>
+<text x="420" y="247" text-anchor="middle" class="n">Extract facts</text>
+<text x="420" y="264" text-anchor="middle" class="m">model</text>
+<rect x="584" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(604.88 174.88) scale(1.26)" fill="none" stroke="#2f9a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
+<text x="620" y="247" text-anchor="middle" class="n">Retrieve</text>
+<text x="620" y="264" text-anchor="middle" class="m">code</text>
+<rect x="744" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(764.88 174.88) scale(1.26)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<text x="780" y="247" text-anchor="middle" class="n">Judge</text>
+<text x="780" y="264" text-anchor="middle" class="m">model</text>
+<rect x="904" y="154" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(924.88 174.88) scale(1.26)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="940" y="247" text-anchor="middle" class="n">Check</text>
+<text x="940" y="264" text-anchor="middle" class="m">code · Correct()</text>
+<rect x="1070" y="60" width="60" height="60" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(1087.4 77.4) scale(1.05)" fill="none" stroke="#2f9a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="1100" y="141" text-anchor="middle" class="n">Verdict</text>
+<text x="1100" y="158" text-anchor="middle" class="m">from the score band</text>
+<rect x="1070" y="180" width="60" height="60" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(1087.4 197.4) scale(1.05)" fill="none" stroke="#b9821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></g>
+<text x="1100" y="261" text-anchor="middle" class="n">Capped</text>
+<text x="1100" y="278" text-anchor="middle" class="m">core stack missing</text>
+<rect x="1070" y="300" width="60" height="60" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(1087.4 317.4) scale(1.05)" fill="none" stroke="#c9506b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></g>
+<text x="1100" y="381" text-anchor="middle" class="n">Flagged</text>
+<text x="1100" y="398" text-anchor="middle" class="m">claim not in the CV</text>
+<text x="420" y="296" text-anchor="middle" class="r">model</text>
+<circle cx="420" cy="330" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(409 319) scale(0.9166666666666666)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+<text x="420" y="373" text-anchor="middle" class="sn">Claude Haiku</text>
+<text x="420" y="388" text-anchor="middle" class="m">once per posting</text>
+<text x="620" y="296" text-anchor="middle" class="r">store</text>
+<circle cx="620" cy="330" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(609 319) scale(0.9166666666666666)" fill="none" stroke="#2f9a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="620" y="373" text-anchor="middle" class="sn">Atlas</text>
+<text x="620" y="388" text-anchor="middle" class="m">vector search</text>
+<text x="745" y="296" text-anchor="middle" class="r">model</text>
+<circle cx="745" cy="330" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(734 319) scale(0.9166666666666666)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+<text x="745" y="373" text-anchor="middle" class="sn">Claude Haiku 4.5</text>
+<text x="835" y="296" text-anchor="middle" class="r">rubric</text>
+<circle cx="835" cy="330" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(824 319) scale(0.9166666666666666)" fill="none" stroke="#7a5bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></g>
+<text x="835" y="373" text-anchor="middle" class="sn">Rubric</text>
+<text x="835" y="388" text-anchor="middle" class="m">technical fit</text>
+<text x="179" y="181" text-anchor="middle" class="l">new or changed</text>
+<text x="339" y="181" text-anchor="middle" class="l">wanted roles</text>
+<text x="519" y="181" text-anchor="middle" class="l">pool</text>
+<text x="699" y="181" text-anchor="middle" class="l">never scored</text>
+<text x="859" y="181" text-anchor="middle" class="l">score + reasons</text>
+</svg>

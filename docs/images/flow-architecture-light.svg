@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="740" viewBox="0 0 1160 740" role="img" aria-label="NextRole architecture as a workflow. On one Hetzner server, every morning the ingest reads 600+ company job boards, LinkedIn through the scraper, and stores the postings in MongoDB Atlas, sending each new one to the API for Claude to read. You reach the API through the web app; a Claude chat reaches it through /mcp with NextRole's own OAuth. The API is the only Claude caller, and uses Voyage for embeddings; it stores scores in Atlas and has the applier fill an employer's application form. Employers' replies to each application's own address come back through an Email Worker on Cloudflare.">
+<style>
+text{font-family:'Instrument Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;paint-order:stroke;stroke:#f7f8fb;stroke-width:5px;stroke-linejoin:round}
+.n{font-size:14px;font-weight:600;fill:#1d2b25}
+.sn{font-size:12.5px;font-weight:600;fill:#1d2b25}
+.m{font-size:11.5px;fill:#59645f}
+.r{font-size:10.5px;fill:rgba(29,43,37,0.48)}
+.l{font-size:11.5px;fill:#59645f}
+.k{font-size:11px;font-weight:600;letter-spacing:.1em;fill:rgba(29,43,37,0.48)}
+</style>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="rgba(29,43,37,0.13)"/></pattern></defs>
+<rect width="1160" height="740" rx="16" fill="#f7f8fb"/>
+<rect width="1160" height="740" rx="16" fill="url(#g)"/>
+<rect x="0.5" y="0.5" width="1159" height="739" rx="16" fill="none" stroke="rgba(29,43,37,0.12)"/>
+<rect x="258" y="56" width="690" height="420" rx="14" fill="#ffffff" fill-opacity="0.35" stroke="#6379B8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="274" y="78" class="k" style="fill:#6379B8">HETZNER VPS · DOCKER COMPOSE</text>
+<rect x="258" y="572" width="166" height="150" rx="14" fill="#ffffff" fill-opacity="0.35" stroke="#6379B8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="274" y="594" class="k" style="fill:#6379B8">CLOUDFLARE</text>
+<path d="M340 161 C340 190 340 195 340 225" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M340 155 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M600 409 C600 438 542 465 542 495" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M600 403 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M600 409 C600 438 658 465 658 495" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M600 403 l5 5 l-5 5 l-5 -5 z" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.2"/>
+<path d="M151 120 C224 120 224 120 297 120" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="151" cy="120" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M296 115.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M381 120 C699 120 699 120 1017 120" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="381" cy="120" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1016 115.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M381 120 C465 120 465 360 549 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="381" cy="120" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M548 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M151 360 C224 360 224 360 297 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="151" cy="360" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M296 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M381 360 C465 360 465 360 549 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="381" cy="360" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M548 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M649 360 C833 360 833 120 1017 120" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="649" cy="360" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1016 115.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M649 360 C733 360 733 360 817 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="649" cy="360" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M816 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M901 360 C959 360 959 360 1017 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="901" cy="360" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M1016 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M151 490 C350 490 350 360 549 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="151" cy="490" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M548 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M151 640 C224 640 224 640 297 640" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="151" cy="640" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M296 635.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<path d="M381 640 C465 640 465 360 549 360" fill="none" stroke="rgba(29,43,37,0.36)" stroke-width="1.4"/>
+<circle cx="381" cy="640" r="4.2" fill="#ffffff" stroke="rgba(29,43,37,0.36)" stroke-width="1.3"/>
+<path d="M548 355.5 l6 4.5 l-6 4.5 z" fill="rgba(29,43,37,0.36)"/>
+<rect x="74" y="84" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(94.88 104.88) scale(1.26)" fill="none" stroke="#b9821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></g>
+<text x="110" y="177" text-anchor="middle" class="n">Job boards</text>
+<text x="110" y="194" text-anchor="middle" class="m">600+ companies</text>
+<rect x="304" y="84" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(324.88 104.88) scale(1.26)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></g>
+<text x="340" y="177" text-anchor="middle" class="n">ingest</text>
+<text x="340" y="194" text-anchor="middle" class="m">daily · fetch · embed</text>
+<rect x="1024" y="84" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(1044.88 104.88) scale(1.26)" fill="none" stroke="#2f9a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="1060" y="177" text-anchor="middle" class="n">MongoDB Atlas</text>
+<text x="1060" y="194" text-anchor="middle" class="m">pool · vectors · scores</text>
+<text x="340" y="216" text-anchor="middle" class="r">reads LinkedIn</text>
+<circle cx="340" cy="250" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(329 239) scale(0.9166666666666666)" fill="none" stroke="#1f9a9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="340" y="293" text-anchor="middle" class="sn">scraper</text>
+<text x="340" y="308" text-anchor="middle" class="m">LinkedIn · Python</text>
+<rect x="74" y="324" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(94.88 344.88) scale(1.26)" fill="none" stroke="#7a5bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="110" y="417" text-anchor="middle" class="n">You</text>
+<text x="110" y="434" text-anchor="middle" class="m">browser</text>
+<rect x="304" y="324" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(324.88 344.88) scale(1.26)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="340" y="417" text-anchor="middle" class="n">web</text>
+<text x="340" y="434" text-anchor="middle" class="m">React · Caddy</text>
+<rect x="556" y="316" width="88" height="88" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(581.52 341.52) scale(1.54)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="600" y="425" text-anchor="middle" class="n">api</text>
+<text x="600" y="442" text-anchor="middle" class="m">.NET 10 · only Claude caller</text>
+<rect x="824" y="324" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(844.88 344.88) scale(1.26)" fill="none" stroke="#3f6fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g>
+<text x="860" y="417" text-anchor="middle" class="n">applier</text>
+<text x="860" y="434" text-anchor="middle" class="m">Playwright</text>
+<rect x="1024" y="324" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(1044.88 344.88) scale(1.26)" fill="none" stroke="#c9506b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g>
+<text x="1060" y="417" text-anchor="middle" class="n">Employer</text>
+<text x="1060" y="434" text-anchor="middle" class="m">application form</text>
+<text x="542" y="486" text-anchor="middle" class="r">model</text>
+<circle cx="542" cy="520" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(531 509) scale(0.9166666666666666)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
+<text x="542" y="563" text-anchor="middle" class="sn">Claude</text>
+<text x="542" y="578" text-anchor="middle" class="m">Haiku · Sonnet</text>
+<text x="658" y="486" text-anchor="middle" class="r">embed</text>
+<circle cx="658" cy="520" r="25" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(647 509) scale(0.9166666666666666)" fill="none" stroke="#7a5bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></g>
+<text x="658" y="563" text-anchor="middle" class="sn">Voyage</text>
+<text x="658" y="578" text-anchor="middle" class="m">embeddings</text>
+<rect x="74" y="454" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(94.88 474.88) scale(1.26)" fill="none" stroke="#c96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></g>
+<text x="110" y="547" text-anchor="middle" class="n">Claude chat</text>
+<text x="110" y="564" text-anchor="middle" class="m">your chat app</text>
+<rect x="74" y="604" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(94.88 624.88) scale(1.26)" fill="none" stroke="#c9506b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732"/><path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5"/><rect x="7" y="3" width="15" height="12" rx="2"/></g>
+<text x="110" y="697" text-anchor="middle" class="n">Employer replies</text>
+<text x="110" y="714" text-anchor="middle" class="m">to the app’s address</text>
+<rect x="304" y="604" width="72" height="72" rx="14" fill="#ffffff" stroke="rgba(29,43,37,0.16)" stroke-width="1.2"/>
+<g transform="translate(324.88 624.88) scale(1.26)" fill="none" stroke="#b9821f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>
+<text x="340" y="697" text-anchor="middle" class="n">Email Worker</text>
+<text x="340" y="714" text-anchor="middle" class="m">careermail.me inbox</text>
+<text x="224" y="111" text-anchor="middle" class="l">fetch</text>
+<text x="699" y="111" text-anchor="middle" class="l">store postings</text>
+<text x="480.4103040000001" y="298.37056" text-anchor="middle" class="l">facts to read</text>
+<text x="465" y="351" text-anchor="middle" class="l">HTTP</text>
+<text x="790.358" y="286.38" text-anchor="middle" class="l">scores</text>
+<text x="733" y="351" text-anchor="middle" class="l">send</text>
+<text x="959" y="351" text-anchor="middle" class="l">fill</text>
+<text x="287.11599999999993" y="453.91999999999996" text-anchor="middle" class="l">/mcp · OAuth</text>
+<text x="438.4559999999999" y="571.5199999999999" text-anchor="middle" class="l">replies</text>
+</svg>

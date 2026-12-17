@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-label="NextRole in a Claude chat: the user asks Claude to tailor their resume for a job link; Claude uses NextRole's tailor_resume tool; the answer gives the role, a 92 match score, a PDF link to the checked résumé, and the job on the NextRole Dashboard.">
+<style>
+text{font-family:'Instrument Sans','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.t{font-size:15px;font-weight:600;fill:#ffffff}
+.s{font-size:12.5px;fill:#a7adba}
+.f{font-size:11px;font-weight:600;letter-spacing:.08em;fill:rgba(255,255,255,0.42)}
+.b{font-size:13.5px;fill:#ffffff}
+@keyframes k0{0%{opacity:0}1.67%{opacity:0}4.58%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k0{animation:k0 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k0{animation:none;opacity:1}}
+@keyframes k1{0%{opacity:0}11.67%{opacity:0}14.58%{opacity:1}46.67%{opacity:1}49.58%{opacity:0}100%{opacity:0}}.k1{animation:k1 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k1{animation:none;opacity:0}}
+@keyframes k2{0%{opacity:0}46.67%{opacity:0}49.58%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k2{animation:k2 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k2{animation:none;opacity:1}}
+@keyframes k3{0%{opacity:0}51.67%{opacity:0}54.58%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k3{animation:k3 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k3{animation:none;opacity:1}}
+@keyframes k4{0%{opacity:0}57.50%{opacity:0}60.42%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k4{animation:k4 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k4{animation:none;opacity:1}}
+@keyframes k5{0%{opacity:0}63.33%{opacity:0}66.25%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k5{animation:k5 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k5{animation:none;opacity:1}}
+@keyframes k6{0%{opacity:0}69.17%{opacity:0}72.08%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k6{animation:k6 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k6{animation:none;opacity:1}}
+@keyframes k7{0%{opacity:0}73.33%{opacity:0}76.25%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k7{animation:k7 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k7{animation:none;opacity:1}}
+@keyframes k8{0%{opacity:0}73.33%{opacity:0}76.25%{opacity:1}96.67%{opacity:1}100%{opacity:0}}.k8{animation:k8 12s linear infinite;opacity:0}
+@media (prefers-reduced-motion: reduce){.k8{animation:none;opacity:1}}
+</style>
+<rect width="760" height="380" rx="16" fill="#0b0d12"/>
+<rect x="0.5" y="0.5" width="759" height="379" rx="16" fill="none" stroke="rgba(255,255,255,0.12)"/>
+<text x="28" y="40" class="f">IN A CLAUDE CHAT · NEXTROLE CONNECTED</text>
+<g class="k0"><rect x="300" y="58" width="436" height="58" rx="14" fill="#1f2633" stroke="rgba(255,255,255,0.12)"/><text x="320" y="82" class="b">Tailor my resume for this job:</text><text x="320" y="102" font-size="13" fill="#9DB8F5">careers.datadoghq.com/…/senior-backend-engineer</text></g>
+<g class="k1"><rect x="24" y="140" width="340" height="36" rx="10" fill="#12161f" stroke="rgba(255,255,255,0.12)"/><circle cx="44" cy="158" r="7" fill="none" stroke="#9DB8F5" stroke-width="2" stroke-dasharray="30 14"><animateTransform attributeName="transform" type="rotate" from="0 44 158" to="360 44 158" dur="1s" repeatCount="indefinite"/></circle><text x="60" y="162.5" class="b">Using NextRole: Tailor my resume to a job</text></g>
+<g class="k2"><rect x="24" y="140" width="340" height="36" rx="10" fill="#12161f" stroke="rgba(255,255,255,0.12)"/><path d="M38 158 l4 4 l7 -8" fill="none" stroke="#4fbf7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="162.5" class="b">Used NextRole: tailor_resume</text></g>
+<text x="28" y="214" class="b k3"><tspan font-weight="700">Senior Backend Engineer at Datadog</tspan>: your tailored résumé is ready.</text>
+<text x="28" y="242" class="b k4">Match score <tspan font-weight="700">92/100</tspan>. Every claim checked against your CV.</text>
+<text x="28" y="270" class="b k5"><tspan fill="#9DB8F5" text-decoration="underline">Download the résumé (PDF)</tspan>, the link works for 7 days.</text>
+<text x="28" y="298" class="b k6">The job is on your <tspan fill="#9DB8F5" text-decoration="underline">NextRole Dashboard</tspan>, ready to apply.</text>
+<rect x="24" y="334" width="712" height="1" fill="rgba(255,255,255,0.12)" class="k7"/>
+<text x="28" y="358" class="s k8">NextRole's own OAuth sign-in · the same résumé checks and daily allowance as the app</text>
+</svg>

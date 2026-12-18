@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  Built and run solo by <b>Oz Shpigel</b>, Backend &amp; DevOps developer · <a href="https://www.linkedin.com/in/ozshpigel">LinkedIn</a>
+  Built and run solo by <b>Oz Shpigel</b>, Software Engineer · DevOps · <a href="https://www.linkedin.com/in/ozshpigel">LinkedIn</a>
 </p>
 
 <p align="center">
